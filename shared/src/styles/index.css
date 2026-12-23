@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #000000;
+    background-color: #FFFFFF;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    -webkit-overflow-scrolling: touch;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: #F9C935;
+    color: #000000;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #000000;
+  }
+}
+
+/* Prevent auto-zoom on iOS Safari when focusing inputs */
+@media screen and (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Hide scrollbar utility for smooth mobile carousel and tab rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbars matching clean black & yellow palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272324;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #000000;
+}
+
+/* Keyboard focus for clickable cards (mouse clicks show no outline) */
+[role="button"]:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- festival & seasonal themes
+   Decorations only exist while a theme is active (html[data-mtap-theme]); the original theme has none. */
+.festive-bulb { width: 9px; height: 12px; border-radius: 50% 50% 45% 45%; opacity: 0.95; }
+.festive-bulb.festive-anim { animation: festive-twinkle 3.6s ease-in-out infinite; }
+@keyframes festive-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+.festive-spin { animation: festive-spin 30s linear infinite; }
+@keyframes festive-spin { to { transform: rotate(360deg); } }
+.festive-flame { animation: festive-flame 2.4s ease-in-out infinite; }
+@keyframes festive-flame { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.92, 1.06); } }
+.festive-swing { transform-origin: 50% 0; animation: festive-swing 4.5s ease-in-out infinite; }
+@keyframes festive-swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.festive-tricolour { overflow: hidden; }
+.festive-tricolour::after { content: ''; position: absolute; inset: 0; width: 25%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent); animation: festive-sweep 7s ease-in-out infinite; }
+@keyframes festive-sweep { from { transform: translateX(-100%); } to { transform: translateX(400%); } }
+.festive-pattern { background-image: radial-gradient(rgba(255,255,255,0.16) 1.2px, transparent 1.5px); background-size: 12px 12px; }
+html[data-mtap-theme] .festive-cta { box-shadow: 0 0 0 2px var(--festive-secondary, transparent), 0 8px 20px -8px var(--festive-primary, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .festive-anim, .festive-anim::after { animation: none !important; }
+}
